@@ -1,5 +1,5 @@
 # Imagem base
-FROM python:3.11
+FROM python:3.15
 
 # Estabelecer um diretório onde rodar a aplicação
 RUN mkdir -p /app
