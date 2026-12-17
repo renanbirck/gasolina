@@ -148,6 +148,22 @@ Depois do _deploy_:
 
 Pendências (opcionais): remover a tabela `result` (101 linhas, sobra de alguma importação manual) do BD de produção e limpar as imagens `<none>` do servidor (`podman image prune`). O filtro de `POST` no nginx (`~/blog-docker/nginx/sites/gasolina`) continua comentado, mas agora a própria API exige a chave.
 
+#### 2026-12-17: branch `atualizacao-python-3.15`
+
+Antes do _deploy_, o código da API em produção era idêntico ao da `main` e ao da branch (conferido por _hash_ dos 15 arquivos da API); mudou só a imagem, do Python 3.13.2 para o 3.15.3, com as dependências reinstaladas. O `pip-audit` dos pacotes da imagem antiga apontava 16 alertas em 3 pacotes (certifi 2026.7.22, dnspython 2.8.0 e pip 24.3.1); a imagem nova não tem vulnerabilidades conhecidas.
+
+O que foi feito:
+
+1. No servidor: `podman tag gasolina-api:latest gasolina-api:previous` (imagem antiga: `63f5ee3db603`; a `previous` anterior, `032c02eedb88`, ficou sem _tag_);
+2. Localmente: `podman build --pull=newer -t gasolina-api -f api/Dockerfile .` (imagem nova: `9da7eb723966`) e `podman save gasolina-api:latest | ssh -p 2222 renan@renanbirck.rocks podman load`, que equivale ao `podman image scp` (a conexão `BLOG` do podman não estava configurada na máquina local);
+3. No servidor: `systemctl --user restart gasolina`.
+
+Depois do _deploy_:
+
+* O _container_ roda o Python 3.15.3 e o _log_ não mostra erros;
+* `/`, `/environment` (`PROD`), `/ultima_pesquisa`, `/historico/72` e `/pesquisas` respondem 200, tanto no servidor quanto em `https://gasolina.renanbirck.rocks/`;
+* `POST` sem chave ou com chave errada: 401; com a chave certa (e dados inválidos, para não gravar nada): 422.
+
 ## Coisas a fazer:
 
 (em nenhuma ordem)
