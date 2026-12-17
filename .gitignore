@@ -1,11 +1,5 @@
-bin
-lib
-lib64
-share
-
-# Ambiente virtual na raiz do repositório
-include
-pyvenv.cfg
+# Ambiente virtual (ver "Requisitos" no README)
+.venv/
 
 __pycache__/
 

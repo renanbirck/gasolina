@@ -7,10 +7,10 @@
 import csv
 import sys
 
-import fitz
+import pymupdf
 
 try:
-    doc = fitz.open(sys.argv[1])
+    doc = pymupdf.open(sys.argv[1])
 except:
     raise ValueError("Por favor informar um nome de arquivo!")
 
