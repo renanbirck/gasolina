@@ -16,17 +16,23 @@ O _front-end_ é implemetado no diretório `templates` dentro de `api`, usando B
 
 ## Requisitos
 
+* Python 3.15 (é a versão usada nas imagens do scraper e da API).
 * Para o *scraper*:
-	* Python 3.11 ou mais recente;
 	* requests;
-	* BeautifulSoup.
+	* BeautifulSoup, com o html5lib.
 * Para o parser:
 	* [pymupdf](https://github.com/pymupdf/PyMuPDF/)
+	* requests.
 * Para a API:
-	* FastAPI
+	* FastAPI e SQLAlchemy.
 * Para o front-end:
     * não há nenhuma dependência em específico
 * TODO: ver o uso de um ORM, substituindo o uso de SQL puro.
+
+As versões ficam fixadas em `requirements.txt` (scraper e parser) e em `api/requirements.txt` (API). Para montar o ambiente de desenvolvimento em `.venv`, com o [uv](https://docs.astral.sh/uv/):
+
+    uv venv --python 3.15
+    uv pip install -r requirements.txt -r api/requirements.txt
 
 ## Execução
 
