@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import fitz
+import pymupdf
 import logging
 import re
 import requests
@@ -112,7 +112,7 @@ class PDFParser:
 
     def parse_PDF(self):
         logging.info(f"Processando o PDF {self.file_name}.")
-        self.document = fitz.open(self.file_name)
+        self.document = pymupdf.open(self.file_name)
 
         self.extract_tables()
         self.data_pesquisa = self.procura_data()
